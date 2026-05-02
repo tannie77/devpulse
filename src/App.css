@@ -1,0 +1,216 @@
+/* =============================================
+   DevPulse — Design System
+   Font: IBM Plex Sans + IBM Plex Mono
+   Theme: Clean technical, dark-mode friendly
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+/* ---- CSS Variables ---- */
+:root {
+  --font-main: 'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --color-bg:        #f7f6f3;
+  --color-bg-card:   #ffffff;
+  --color-bg-muted:  #f0ede8;
+  --color-border:    rgba(0, 0, 0, 0.1);
+  --color-text:      #1a1917;
+  --color-text-muted:#737068;
+  --color-accent:    #185FA5;
+  --color-accent-bg: #E6F1FB;
+
+  --color-success:    #0F6E56;
+  --color-success-bg: #E1F5EE;
+  --color-warning:    #854F0B;
+  --color-warning-bg: #FAEEDA;
+  --color-danger:     #A32D2D;
+  --color-danger-bg:  #FCEBEB;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg:        #111110;
+    --color-bg-card:   #1c1b19;
+    --color-bg-muted:  #242320;
+    --color-border:    rgba(255, 255, 255, 0.1);
+    --color-text:      #f0ede8;
+    --color-text-muted:#8a857c;
+    --color-accent:    #85B7EB;
+    --color-accent-bg: #0C447C;
+
+    --color-success:    #5DCAA5;
+    --color-success-bg: #085041;
+    --color-warning:    #FAC775;
+    --color-warning-bg: #633806;
+    --color-danger:     #F09595;
+    --color-danger-bg:  #791F1F;
+  }
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- App shell ---- */
+.app {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* ---- Top bar ---- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-name { font-size: 15px; font-weight: 500; }
+.user-meta { font-size: 12px; color: var(--color-text-muted); margin-top: 1px; }
+
+/* ---- Period selector ---- */
+.period-selector {
+  display: flex;
+  gap: 3px;
+  background: var(--color-bg-muted);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.period-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-main);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: all 0.15s;
+}
+
+.period-btn.active {
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  font-weight: 500;
+  border: 0.5px solid var(--color-border);
+}
+
+/* ---- Dev selector ---- */
+.dev-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.dev-selector select {
+  background: var(--color-bg-muted);
+  border: 0.5px solid var(--color-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  color: var(--color-text);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ---- Section labels ---- */
+.section-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.label-sm {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ---- Metrics grid ---- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.metric-skeleton {
+  height: 110px;
+  background: var(--color-bg-muted);
+  border-radius: 10px;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ---- Two column layout ---- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 560px) {
+  .two-col { grid-template-columns: 1fr; }
+  .app { padding: 1rem 1rem 3rem; }
+}
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--color-bg-card);
+  border: 0.5px solid var(--color-border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+/* ---- Footer ---- */
+.footer {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 3rem;
+  opacity: 0.5;
+}
